@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Letter Infographic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a4b8c 0%, #2b6cb0 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .infographic {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a4b8c, #2b6cb0);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .instructions {
+            background: #ebf4ff;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .instruction-step {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+        
+        .instruction-step h3 {
+            color: #2b6cb0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instruction-step i {
+            color: #1a4b8c;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .parts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .part {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #eaeaea;
+        }
+        
+        .part:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .part-header {
+            padding: 20px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .part-content {
+            padding: 20px;
+        }
+        
+        .part-content p {
+            margin-top: 10px;
+            color: #555;
+        }
+        
+        .icon {
+            font-size: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .importance {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2b6cb0;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example {
+            background-color: #ebf4ff;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+        
+        .example h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1a4b8c;
+            font-size: 1.8rem;
+        }
+        
+        .letter {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 750px;
+            margin: 0 auto;
+            font-family: 'Georgia', serif;
+        }
+        
+        .letter-part {
+            margin-bottom: 25px;
+        }
+        
+        .letter-label {
+            font-weight: 600;
+            color: #2b6cb0;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        footer {
+            background: #1a4b8c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 1rem;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: white;
+            color: #1a4b8c;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #f0f7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .parts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .instructions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="infographic">
+            <header>
+                <h1>Business Letter Infographic</h1>
+                <p class="subtitle">A visual guide to professional business communication</p>
+            </header>
+            
+            <div class="instructions">
+                <div class="instruction-step">
+                    <h3><i class="fas fa-save"></i> Save this page</h3>
+                    <p>Right-click and select "Save As" to download the HTML file</p>
+                </div>
+                <div class="instruction-step">
+                    <h3><i class="fas fa-file-code"></i> Open the file</h3>
+                    <p>Double-click the downloaded file to open it in your browser</p>
+                </div>
+                <div class="instruction-step">
+                    <h3><i class="fas fa-share-alt"></i> Share it</h3>
+                    <p>Send the file to others who might find it helpful</p>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="parts-container">
+                    <div class="part">
+                        <div class="part-header" style="background-color: #1a4b8c;">
+                            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <h2>Sender's Address</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Complete information of the company or person sending the letter.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Identifies the sender, provides contact information, and establishes professional credibility.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #2b6cb0;">
+                            <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                            <h2>Date</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Indicates the day, month, and year when the letter is written.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Documents when the communication was made, important for future reference and follow-up.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #3b82f6;">
+                            <div class="icon"><i class="fas fa-envelope"></i></div>
+                            <h2>Recipient's Address</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Complete information of the company or person receiving the letter.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Ensures the letter reaches the correct person or department, demonstrating attention to detail.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #4c7ae0;">
+                            <div class="icon"><i class="fas fa-handshake"></i></div>
+                            <h2>Salutation</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Initial courtesy formula that addresses the letter to the recipient.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Establishes a respectful and professional tone, showing consideration for the recipient.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #5c89d6;">
+                            <div class="icon"><i class="fas fa-file-alt"></i></div>
+                            <h2>Body</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Main content of the message, organized in clear and concise paragraphs.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Conveys the central message, crucial information, and purpose of the communication.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #6c98cc;">
+                            <div class="icon"><i class="fas fa-pen"></i></div>
+                            <h2>Closing</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Final courtesy formula before the signature.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Closes the communication politely and reinforces the professional tone of the letter.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="part">
+                        <div class="part-header" style="background-color: #7ca7c2;">
+                            <div class="icon"><i class="fas fa-signature"></i></div>
+                            <h2>Signature</h2>
+                        </div>
+                        <div class="part-content">
+                            <p>Includes the name, position, and handwritten or digital signature of the sender.</p>
+                            <div class="importance">
+                                <strong>Importance:</strong> Authenticates the document, assigns responsibility, and adds a professional personal touch.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example">
+                    <h3>Example of a Business Letter</h3>
+                    <div class="letter">
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-map-marker-alt"></i> SENDER'S ADDRESS</div>
+                            <div>Global Solutions Inc.</div>
+                            <div>123 Main Avenue, Suite 450</div>
+                            <div>New York, NY 10001</div>
+                            <div>Phone: (123) 456-7890 | Email: info@globalsolutions.com</div>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-calendar-alt"></i> DATE</div>
+                            <div>August 25, 2023</div>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-envelope"></i> RECIPIENT'S ADDRESS</div>
+                            <div>Mr. Robert Johnson</div>
+                            <div>Purchasing Director</div>
+                            <div>Innovative Enterprises Ltd.</div>
+                            <div>567 Business Street</div>
+                            <div>Boston, MA 02108</div>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-handshake"></i> SALUTATION</div>
+                            <div>Dear Mr. Johnson:</div>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-file-alt"></i> BODY</div>
+                            <p>I am writing to present our new line of technological products, designed to optimize your company's processes and increase your team's productivity.</p>
+                            <p>Our products stand out for their innovation, ease of use, and proven efficiency. After reviewing your company's profile, I believe our Model XT-500 would be particularly beneficial for streamlining your manufacturing workflow.</p>
+                            <p>I would appreciate the opportunity to discuss this further at your convenience. Please let me know when you might be available for a brief meeting or product demonstration.</p>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-pen"></i> CLOSING</div>
+                            <div>Sincerely,</div>
+                        </div>
+                        
+                        <div class="letter-part">
+                            <div class="letter-label"><i class="fas fa-signature"></i> SIGNATURE</div>
+                            <div style="margin-top: 30px; margin-bottom: 15px;">_________________________</div>
+                            <div>Anna Rodriguez</div>
+                            <div>Sales Manager</div>
+                            <div>Global Solutions Inc.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <p>© 2023 Business Letter Infographic | Created for educational purposes</p>
+                <p>This infographic illustrates the essential components of a professional business letter</p>
+                <a href="#" class="download-btn">Download this Infographic</a>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Simple animation for the download button
+        document.querySelector('.download-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('To save this infographic, right-click on the page and select "Save As" to download the HTML file.');
+        });
+        
+        // Add subtle animation to parts when they come into view
+        const parts = document.querySelectorAll('.part');
+        parts.forEach(part => {
+            part.style.opacity = '0';
+            part.style.transform = 'translateY(20px)';
+            part.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+        
+        // Function to handle scroll event
+        function handleScroll() {
+            parts.forEach(part => {
+                if (isInViewport(part)) {
+                    part.style.opacity = '1';
+                    part.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initial check on page load
+        window.addEventListener('load', handleScroll);
+        
+        // Check on scroll
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
